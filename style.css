@@ -534,3 +534,33 @@ footer{ text-align:center; color:var(--muted); font-size:12px; margin-top:20px; 
 .bulk-unknown{ margin-top:8px; border-top:1px dashed var(--line); }
 .bulk-stray{ margin-bottom:10px; }
 .bulk-foot{ margin-top:6px; }
+
+/* ---------- 첫 화면 룰렛 ---------- */
+body.rl-open{ overflow:hidden; }
+#roulette{
+  position:fixed; inset:0; z-index:1000;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg); padding:24px 16px; overflow:auto;
+}
+.rl-box{ text-align:center; width:100%; max-width:420px; }
+.rl-box h1{ margin-bottom:20px; }
+.rl-stage{ position:relative; width:min(320px,86vw); aspect-ratio:1; margin:0 auto; }
+.rl-wheel{
+  width:100%; height:100%; border-radius:50%;
+  box-shadow:0 6px 24px rgba(0,0,0,.12);
+  transition:transform 5s cubic-bezier(.12,.75,.15,1);
+}
+.rl-wheel svg{ display:block; width:100%; height:100%; }
+.rl-wheel text{ font-size:17px; font-weight:700; fill:#1a1c20; }
+.rl-pointer{
+  position:absolute; top:-6px; left:50%; transform:translateX(-50%); z-index:2;
+  width:0; height:0;
+  border-left:14px solid transparent; border-right:14px solid transparent;
+  border-top:26px solid var(--danger);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));
+}
+.rl-result{ min-height:34px; margin:18px 0 10px; font-size:22px; font-weight:800; color:var(--accent); }
+#roulette.rl-won .rl-result{ animation:rl-pop .5s ease-out; }
+@keyframes rl-pop{ 0%{ transform:scale(.6); opacity:0; } 70%{ transform:scale(1.15); } 100%{ transform:scale(1); opacity:1; } }
+.rl-actions{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+@media (prefers-reduced-motion: reduce){ .rl-wheel{ transition-duration:.01s; } }

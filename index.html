@@ -16,7 +16,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="rl-open">
+
+<!-- ================= 첫 화면 룰렛 ================= -->
+<div id="roulette" role="dialog" aria-modal="true" aria-labelledby="rlTitle">
+  <div class="rl-box">
+    <div class="eyebrow">We CLAN</div>
+    <h1 id="rlTitle">오늘의 당첨자는?</h1>
+    <div class="rl-stage">
+      <div class="rl-pointer" aria-hidden="true"></div>
+      <div class="rl-wheel"></div>
+    </div>
+    <div class="rl-result" id="rlResult" role="status" aria-live="polite"></div>
+    <div class="rl-actions">
+      <button type="button" class="btn primary" id="rlSpin">룰렛 돌리기</button>
+      <button type="button" class="btn" id="rlEnter">공대 현황 보기</button>
+    </div>
+  </div>
+</div>
 
 <div class="wrap">
   <header>
@@ -265,6 +282,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="ocr.js"></script>
+<script src="roulette.js"></script>
 <script>
 (function(){
   const STORE_KEY = "gehenna-raid-v1";
